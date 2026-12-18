@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Satyam Kumar</title>
+  <meta name="description" content="Satyam Kumar: computer science student at AIT Pune, building trading infrastructure, distributed systems and quantitative research.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #15171b;
+      --text: #e6e7ea;
+      --muted: #9a9ea8;
+      --faint: #6f737c;
+      --rule: #2a2d33;
+      --accent: #9db8ff;
+      --accent-hover: #c3d3ff;
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    p { margin: 0; }
+
+    .layout {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 72px 40px 96px;
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 64px;
+    }
+
+    /* Left column */
+    .intro {
+      position: sticky;
+      top: 72px;
+      align-self: start;
+      display: grid;
+      gap: 24px;
+    }
+    h1 {
+      font: 600 2.1rem/1.15 var(--serif);
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+    }
+    .role { color: var(--muted); font-size: 1rem; }
+    .bio { color: var(--muted); font-size: 0.95rem; }
+    .nav { display: grid; gap: 4px; font-size: 0.95rem; }
+    .nav a { color: var(--muted); }
+    .nav a:hover, .nav a.active { color: var(--text); text-decoration: none; }
+    .contact {
+      display: grid;
+      gap: 6px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.95rem;
+    }
+
+    .email { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .email a { color: var(--text); }
+    .copy {
+      font: 600 0.72rem/1 var(--sans);
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+    .copy:hover { color: var(--text); border-color: var(--faint); }
+
+    /* Right column */
+    main { display: grid; gap: 72px; }
+    section { scroll-margin-top: 72px; }
+    h2 {
+      font: 600 1.35rem/1.3 var(--serif);
+      margin: 0 0 24px;
+    }
+    .entries { display: grid; gap: 36px; }
+    .entry {
+      display: grid;
+      grid-template-columns: 136px minmax(0, 1fr);
+      gap: 24px;
+    }
+    .when {
+      color: var(--faint);
+      font-size: 0.85rem;
+      padding-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .title { font-weight: 600; }
+    .title a { color: var(--text); }
+    .title a:hover { color: var(--accent-hover); }
+    .meta { color: var(--faint); font-size: 0.9rem; margin-top: 2px; }
+    .desc { color: var(--muted); margin-top: 6px; }
+    .stack { color: var(--faint); font-size: 0.85rem; margin-top: 6px; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+    .pending { color: var(--faint); }
+
+    footer {
+      color: var(--faint);
+      font-size: 0.85rem;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding: 48px 22px 72px;
+      }
+      .intro { position: static; }
+      .nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+      main { gap: 56px; }
+    }
+    @media (max-width: 560px) {
+      .entry { grid-template-columns: 1fr; gap: 2px; }
+      .when { padding-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="intro">
+      <div>
+        <h1>Satyam Kumar</h1>
+        <p class="role">Computer Science, Army Institute of Technology Pune</p>
+      </div>
+      <p class="bio">Freelance quant researcher on WorldQuant BRAIN. I build trading infrastructure and distributed systems, and I try to measure what I build.</p>
+      <ul class="nav" aria-label="Sections">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#awards">Awards</a></li>
+        <li><a href="#open-source">Open source</a></li>
+      </ul>
+      <ul class="contact">
+        <li><a href="https://github.com/Satyam288-afk" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/satyam-kumar-singh-6a7813331/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li class="email"><a id="addr" href="mailto:satyamsr69@gmail.com">satyamsr69@gmail.com</a><button type="button" class="copy" id="copy" aria-label="Copy email address">Copy</button></li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <section id="projects" aria-labelledby="h-projects">
+        <h2 id="h-projects">Projects</h2>
+        <ul class="entries">
+
+          <li class="entry">
+            <div class="when">May – Jul 2026</div>
+            <div class="what">
+              <p class="title"><a href="https://github.com/Satyam288-afk/Quant-dominater" target="_blank" rel="noopener">Trading Engine Benchmark Platform</a></p>
+              <p class="meta">IICPC Summer Trading Hackathon 2026 · Top 21 of 1,000+ teams · Team project</p>
+              <p class="desc">A platform that runs contestants' trading engines in a sandbox, loads them with a Rust bot fleet and scores them live. On a laptop it drove about 50,000 orders per second with a p99 latency of 5.5 ms and no timeouts. Every fill was checked against a reference order book, 191,137 of them at peak load. On Kubernetes the load scaled linearly from 2 to 8 pods with zero dropped orders.</p>
+              <p class="stack">Go · Rust · React · Kafka (Redpanda) · TimescaleDB · Redis · Kubernetes · Terraform</p>
+              <div class="actions">
+                <a href="https://github.com/Satyam288-afk/Quant-dominater" target="_blank" rel="noopener">Code</a>
+                <a href="https://github.com/Satyam288-afk/Quant-dominater/blob/HEAD/docs/BENCHMARK_RESULTS.md" target="_blank" rel="noopener">Benchmark results</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="entry">
+            <div class="when">Oct 2026 – now</div>
+            <div class="what">
+              <p class="title"><a href="https://github.com/Satyam288-afk/Collab-doc" target="_blank" rel="noopener">Collaborative Text Editor</a></p>
+              <p class="desc">A real-time collaborative editor built on my own RGA CRDT, with a PostgreSQL operation log. Each build tests six convergence properties on 10,000 random edit histories, and fails if test coverage of the CRDT core drops below 90%. The design document labels every claim as proven, checked, estimated or a target. Work in progress.</p>
+              <p class="stack">Java · Spring Boot · PostgreSQL · jqwik</p>
+              <div class="actions">
+                <a href="https://github.com/Satyam288-afk/Collab-doc" target="_blank" rel="noopener">Code</a>
+                <a href="https://github.com/Satyam288-afk/Collab-doc/blob/HEAD/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Design document</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="entry">
+            <div class="when">Aug – Sep 2026</div>
+            <div class="what">
+              <p class="title"><a href="https://duespilot-ai-revenue-recovery.satyamsr69.chatgpt.site/" target="_blank" rel="noopener">DuesPilot</a></p>
+              <p class="meta">Razorpay AI Builders Hackathon · AI Revenue Recovery track</p>
+              <p class="desc">Recovers overdue B2B invoices. Gemini classifies why a customer hasn't paid, but a deterministic policy engine makes every decision involving money or outreach, and the AI cannot override it. Diagnoses under 70% confidence go to a person. Payment handlers are idempotent, so replayed events never double-count money.</p>
+              <p class="stack">Python · FastAPI · SQLite · Gemini · Supabase</p>
+              <div class="actions">
+                <a href="https://duespilot-ai-revenue-recovery.satyamsr69.chatgpt.site/" target="_blank" rel="noopener">Live demo</a>
+                <a href="https://github.com/Satyam288-afk/razorpay_hackathon" target="_blank" rel="noopener">Code</a>
+                <a href="https://github.com/Satyam288-afk/razorpay_hackathon/blob/HEAD/docs/ENGINEERING_DESIGN.md" target="_blank" rel="noopener">Design document</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="entry">
+            <div class="when">Jun – Jul 2026</div>
+            <div class="what">
+              <p class="title"><a href="https://sentinelmesh-app.vercel.app" target="_blank" rel="noopener">SentinelMesh</a></p>
+              <p class="meta">Namespace HackHazards '26 · Top 1% of 31,000+ participants · Team project</p>
+              <p class="desc">A transaction firewall for DeFi users and AI agents. It turns a plain-English request into a decoded action, scores its risk with stated reasons, and allows, warns or blocks it before anything is signed. It catches patterns such as approval drains and thin liquidity, and can record each report's hash on a testnet contract.</p>
+              <p class="stack">TypeScript · Next.js · Express · Solidity · Foundry · wagmi</p>
+              <div class="actions">
+                <a href="https://sentinelmesh-app.vercel.app" target="_blank" rel="noopener">Live demo</a>
+                <a href="https://github.com/Satyam288-afk/Web3_Ai" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="entry">
+            <div class="when">Jun 2026</div>
+            <div class="what">
+              <p class="title"><a href="https://github.com/Satyam288-afk/Flipkart_grid2.0" target="_blank" rel="noopener">EventGrid AI</a></p>
+              <p class="meta">Flipkart Gridlock Hackathon 2.0 · Round 2</p>
+              <p class="desc">Predicts which traffic events, such as rallies, accidents and waterlogging, will need a road closure, and recommends staffing, barricades and diversions. The model is validated on a time-based split, and features are fitted only on past data to avoid leakage. It reaches a ROC-AUC of 0.836, and its top 10% of risk scores capture 49% of closures, where the base rate is 8.7%.</p>
+              <p class="stack">Python · CatBoost · FastAPI · React</p>
+              <div class="actions">
+                <a href="https://github.com/Satyam288-afk/Flipkart_grid2.0" target="_blank" rel="noopener">Code</a>
+                <a href="https://github.com/Satyam288-afk/Flipkart_grid2.0/blob/HEAD/MODEL_CARD.md" target="_blank" rel="noopener">Model card</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="entry">
+            <div class="when">Mar 2026</div>
+            <div class="what">
+              <p class="title"><a href="https://github.com/Satyam288-afk/quant_project" target="_blank" rel="noopener">Options Pricing Engine</a></p>
+              <p class="desc">Black-Scholes prices and Greeks, an implied-volatility solver and an interpolated volatility surface. The solver uses Newton-Raphson and falls back to bisection when vega is too small to converge. Batches of options are priced in parallel across all cores.</p>
+              <p class="stack">C++17</p>
+            </div>
+          </li>
+
+          <li class="entry">
+            <div class="when">Mar 2026</div>
+            <div class="what">
+              <p class="title"><a href="https://codeforgers.vercel.app" target="_blank" rel="noopener">SkillForge</a></p>
+              <p class="meta">Team project</p>
+              <p class="desc">Compares a résumé with a job description and builds a learning plan with only the skills still missing. Gemini extracts the skills and each one is matched against a fixed curriculum, so it cannot invent skills. The gap is then worked out on a graph of which skills depend on which.</p>
+              <p class="stack">Python · FastAPI · Next.js · Gemini · NetworkX</p>
+              <div class="actions">
+                <a href="https://codeforgers.vercel.app" target="_blank" rel="noopener">Live demo</a>
+                <a href="https://github.com/Satyam288-afk/Codeforgers" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="entry">
+            <div class="when">Mar 2026</div>
+            <div class="what">
+              <p class="title"><a href="https://github.com/Satyam288-afk/cf-time-tracker" target="_blank" rel="noopener">Codeforces Time Tracker</a></p>
+              <p class="desc">A Chrome extension that tracks time spent on Codeforces problems and contests, with a Discord bot for stats, daily leaderboards and streaks.</p>
+              <p class="stack">JavaScript · Chrome Extensions (MV3) · Node.js · discord.js · SQLite</p>
+            </div>
+          </li>
+
+        </ul>
+      </section>
+
+      <section id="experience" aria-labelledby="h-experience">
+        <h2 id="h-experience">Experience</h2>
+        <ul class="entries">
+          <li class="entry">
+            <div class="when">May 2026 – now</div>
+            <div class="what">
+              <p class="title">WorldQuant</p>
+              <p class="meta">Quantitative Research Consultant (BRAIN) · Freelance · Remote</p>
+              <p class="desc">Designed and backtested 25+ alpha signals from price-volume, fundamental and alternative data, with the best reaching a BRAIN fitness of about 0.96. Submitted signals meet the platform's limits, including self-correlation below 0.70, turnover of 1–70% and under 10% in any one position. I spread them across momentum, mean-reversion, liquidity, volatility and fundamental factors to keep them from overlapping, and built a Python workflow for parameter testing and correlation checks.</p>
+              <p class="stack">Python · pandas · NumPy · statsmodels · vectorbt · SQL</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="education" aria-labelledby="h-education">
+        <h2 id="h-education">Education</h2>
+        <ul class="entries">
+          <li class="entry">
+            <div class="when">2024 – 2028</div>
+            <div class="what">
+              <p class="title">Army Institute of Technology</p>
+              <p class="meta">B.Tech. Computer Science · Pune</p>
+              <p class="desc">CGPA 8.3 / 10. Coursework in data structures, algorithms, object-oriented programming, databases, operating systems, probability and statistics.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="awards" aria-labelledby="h-awards">
+        <h2 id="h-awards">Awards</h2>
+        <ul class="entries">
+          <li class="entry">
+            <div class="when">2026</div>
+            <div class="what">
+              <p class="title">IICPC Summer Trading Hackathon</p>
+              <p class="meta">Top 21 of 1,000+ teams, for the trading engine benchmark platform</p>
+            </div>
+          </li>
+          <li class="entry">
+            <div class="when">2026</div>
+            <div class="what">
+              <p class="title">Namespace HackHazards '26</p>
+              <p class="meta">Top 1% of 31,000+ participants, for SentinelMesh</p>
+            </div>
+          </li>
+          <li class="entry">
+            <div class="when">2026</div>
+            <div class="what">
+              <p class="title">International Quant Championship</p>
+              <p class="meta">Advanced to the regional round</p>
+            </div>
+          </li>
+          <li class="entry">
+            <div class="when">2026</div>
+            <div class="what">
+              <p class="title">National Quant Finance Olympiad, IIT Guwahati</p>
+              <p class="meta">Recognised for ML-based price prediction</p>
+            </div>
+          </li>
+          <li class="entry">
+            <div class="when">2024 – now</div>
+            <div class="what">
+              <p class="title">Competitive programming</p>
+              <p class="meta">700+ problems solved on Codeforces, AtCoder, CodeChef and LeetCode</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="open-source" aria-labelledby="h-open-source">
+        <h2 id="h-open-source">Open source</h2>
+        <ul class="entries">
+          <li class="entry">
+            <div class="when">Dec 2026</div>
+            <div class="what">
+              <p class="title"><a href="https://github.com/maplibre/martin" target="_blank" rel="noopener">MapLibre Martin</a></p>
+              <p class="desc">Adding a layer count to the <code>/catalog</code> endpoint of Martin, a map tile server written in Rust.</p>
+              <div class="actions">
+                <a href="https://github.com/maplibre/martin/pull/4191" target="_blank" rel="noopener">Pull request</a>
+                <span class="pending">In review</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <footer>Last updated December 2026.</footer>
+    </main>
+
+  </div>
+
+  <script>
+    // Copy the email address, with a fallback for browsers without the Clipboard API.
+    const copyBtn = document.getElementById('copy');
+    copyBtn.addEventListener('click', async () => {
+      const text = document.getElementById('addr').textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const t = document.createElement('textarea');
+        t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+      }
+      copyBtn.textContent = 'Copied';
+      setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+    });
+
+    // Highlight the section currently in view in the side nav.
+    const links = [...document.querySelectorAll('.nav a')];
+    const byId = Object.fromEntries(links.map(a => [a.hash.slice(1), a]));
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          links.forEach(a => a.classList.remove('active'));
+          byId[e.target.id]?.classList.add('active');
+        }
+      }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('main section').forEach(s => io.observe(s));
+  </script>
+</body>
+</html>
